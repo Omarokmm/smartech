@@ -1,0 +1,439 @@
+/**
+ * SmartTech Enhanced Network Background CSS
+ * Advanced SVG-based network visualization with improved animations and clearer colors
+ */
+
+/* Color Variables - Adjusted for clearer, less overwhelming green */
+:root {
+  --primary-green: #28a745; /* A standard, clear green */
+  --secondary-green: #218838; /* Slightly darker green */
+  --accent-green: #1e7e34; /* Even darker for accents */
+  --light-green: #2ecc71; /* Lighter, vibrant green */
+  --dark-bg: #0f1a12; /* Darker, less saturated background */
+  --medium-bg: #1a2f20; /* Medium dark background */
+  --text-color: #e0e0e0; /* Light grey for better readability */
+  --light-text-color: #a0a0a0; /* Lighter grey for secondary text */
+  --border-color: rgba(255, 255, 255, 0.1);
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  
+  /* RGB values for rgba usage */
+  --primary-green-rgb: 40, 167, 69;
+  --light-green-rgb: 46, 204, 113;
+}
+
+/* Enhanced Network Background */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--dark-bg) 0%, var(--medium-bg) 50%, var(--dark-bg) 100%);
+  overflow: hidden;
+}
+
+.animated-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(var(--primary-green-rgb), 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(var(--light-green-rgb), 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(var(--primary-green-rgb), 0.05) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.network-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* SVG Network Elements with clearer colors */
+.network-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.network-node {
+  fill: var(--light-green); /* Clearer node color */
+  filter: drop-shadow(0 0 8px rgba(var(--light-green-rgb), 0.6));
+  animation: nodePulse 3s infinite ease-in-out;
+}
+
+.network-node.core {
+  fill: #ff6b6b;
+  filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.8));
+  animation: corePulse 2s infinite ease-in-out;
+}
+
+.network-node.edge {
+  fill: #4ecdc4;
+  filter: drop-shadow(0 0 6px rgba(78, 205, 196, 0.5));
+  animation: edgePulse 4s infinite ease-in-out;
+}
+
+.network-connection {
+  stroke: url(#connectionGradient);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  animation: connectionFlow 6s infinite linear;
+}
+
+.network-connection.active {
+  stroke: url(#activeGradient);
+  stroke-width: 2;
+  animation: activeFlow 3s infinite linear;
+}
+
+.data-packet {
+  fill: var(--primary-green); /* Clearer particle color */
+  filter: drop-shadow(0 0 6px rgba(var(--primary-green-rgb), 0.7));
+  animation: packetMove 4s infinite linear;
+}
+
+.signal-wave {
+  fill: none;
+  stroke: rgba(var(--light-green-rgb), 0.3);
+  stroke-width: 1;
+  stroke-dasharray: 5, 5;
+  animation: waveExpand 8s infinite ease-out;
+}
+
+/* Enhanced Floating Elements with clearer colors */
+.floating-tech {
+  position: absolute;
+  color: rgba(var(--light-green-rgb), 0.15); /* Clearer icon color */
+  font-size: 2.5rem;
+  animation: techFloat 8s infinite ease-in-out;
+  z-index: 4;
+}
+
+.floating-tech.primary {
+  color: rgba(var(--primary-green-rgb), 0.2);
+  animation: techFloatPrimary 6s infinite ease-in-out;
+}
+
+.floating-tech.secondary {
+  color: rgba(255, 107, 107, 0.15);
+  animation: techFloatSecondary 10s infinite ease-in-out;
+}
+
+/* Enhanced Data Flow Particles */
+.data-particle {
+  position: absolute;
+  width: 4px; /* Slightly larger for better visibility */
+  height: 4px;
+  background: linear-gradient(45deg, var(--primary-green), var(--light-green));
+  border-radius: 50%;
+  animation: dataFlow 5s infinite linear;
+  z-index: 5;
+}
+
+.data-particle::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--primary-green), var(--light-green));
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: particleGlow 2s infinite ease-in-out;
+}
+
+/* Enhanced Circuit Board Pattern */
+.circuit-pattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(90deg, rgba(var(--primary-green-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(var(--primary-green-rgb), 0.05) 1px, transparent 1px);
+  background-size: 60px 60px; /* Slightly larger for better visibility */
+  animation: circuitMove 20s infinite linear;
+  z-index: 1;
+}
+
+/* Enhanced Holographic Grid */
+.holographic-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(90deg, rgba(var(--primary-green-rgb), 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(var(--primary-green-rgb), 0.08) 1px, transparent 1px);
+  background-size: 120px 120px; /* Larger grid for better visibility */
+  animation: gridPulse 15s infinite ease-in-out;
+  z-index: 2;
+}
+
+/* Enhanced Keyframe Animations */
+@keyframes nodePulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: scale(1.3); /* Slightly more pronounced */
+    opacity: 1;
+  }
+}
+
+@keyframes corePulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.5); /* More pronounced core pulse */
+    opacity: 0.9;
+  }
+}
+
+@keyframes edgePulse {
+  0%, 100% { 
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% { 
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+@keyframes connectionFlow {
+  0% { 
+    stroke-dashoffset: 0;
+    opacity: 0.6;
+  }
+  50% { 
+    opacity: 1;
+  }
+  100% { 
+    stroke-dashoffset: 25; /* Slightly longer dash pattern */
+    opacity: 0.6;
+  }
+}
+
+@keyframes activeFlow {
+  0% { 
+    stroke-dashoffset: 0;
+    opacity: 0.8;
+  }
+  50% { 
+    opacity: 1;
+  }
+  100% { 
+    stroke-dashoffset: 20;
+    opacity: 0.8;
+  }
+}
+
+@keyframes packetMove {
+  0% { 
+    transform: translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  20% { 
+    opacity: 1;
+  }
+  80% { 
+    opacity: 1;
+  }
+  100% { 
+    transform: translateX(120px) scale(1.3); /* Slightly longer movement */
+    opacity: 0;
+  }
+}
+
+@keyframes waveExpand {
+  0% { 
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+  50% { 
+    opacity: 0.4;
+  }
+  100% { 
+    transform: scale(2.2); /* Slightly larger expansion */
+    opacity: 0;
+  }
+}
+
+@keyframes techFloat {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0.15;
+  }
+  25% { 
+    transform: translateY(-35px) rotate(90deg) scale(1.1);
+    opacity: 0.25;
+  }
+  50% { 
+    transform: translateY(-20px) rotate(180deg) scale(0.9);
+    opacity: 0.2;
+  }
+  75% { 
+    transform: translateY(-45px) rotate(270deg) scale(1.05);
+    opacity: 0.25;
+  }
+}
+
+@keyframes techFloatPrimary {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0.2;
+  }
+  33% { 
+    transform: translateY(-30px) rotate(120deg) scale(1.2);
+    opacity: 0.3;
+  }
+  66% { 
+    transform: translateY(-15px) rotate(240deg) scale(0.8);
+    opacity: 0.25;
+  }
+}
+
+@keyframes techFloatSecondary {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0.15;
+  }
+  50% { 
+    transform: translateY(-40px) rotate(180deg) scale(1.3);
+    opacity: 0.25;
+  }
+}
+
+@keyframes dataFlow {
+  0% { 
+    transform: translateY(100vh) translateX(0) scale(0.5);
+    opacity: 0;
+  }
+  10% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  90% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% { 
+    transform: translateY(-100px) translateX(120px) scale(0.4); /* Slightly longer movement */
+    opacity: 0;
+  }
+}
+
+@keyframes particleGlow {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% { 
+    transform: scale(1.6); /* Slightly larger glow */
+    opacity: 0.1;
+  }
+}
+
+@keyframes circuitMove {
+  0% { 
+    transform: translateX(0) translateY(0);
+  }
+  100% { 
+    transform: translateX(60px) translateY(60px); /* Slightly larger movement */
+  }
+}
+
+@keyframes gridPulse {
+  0%, 100% { 
+    opacity: 0.08;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.15; /* More visible pulse */
+    transform: scale(1.02);
+  }
+}
+
+/* Performance optimizations */
+.animated-bg * {
+  will-change: transform, opacity;
+}
+
+/* Ensure content is above background */
+.main {
+  position: relative;
+  z-index: 10;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .floating-tech {
+    font-size: 2rem;
+  }
+  
+  .data-particle {
+    width: 3px;
+    height: 3px;
+  }
+  
+  .circuit-pattern {
+    background-size: 40px 40px;
+  }
+  
+  .holographic-grid {
+    background-size: 80px 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-tech {
+    font-size: 1.5rem;
+  }
+  
+  .data-particle {
+    width: 2.5px;
+    height: 2.5px;
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .animated-bg * {
+    animation: none !important;
+  }
+  
+  .network-node,
+  .network-connection,
+  .data-packet,
+  .signal-wave {
+    animation: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .network-node {
+    fill: #ffffff;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+  }
+  
+  .network-connection {
+    stroke: #ffffff;
+    stroke-width: 2;
+  }
+}

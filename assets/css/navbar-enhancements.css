@@ -1,0 +1,474 @@
+/**
+ * SmartTech Professional Navbar Enhancements CSS
+ * Green Color Scheme with Modern UI/UX and Smooth Animations
+ */
+
+/* Brand Accent Styling with Green Theme */
+.brand-accent {
+  color: #22c55e;
+  font-weight: 300;
+  font-size: 0.8em;
+  margin-left: 2px;
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+/* Enhanced Navbar Styling with Green Theme */
+.header {
+  backdrop-filter: blur(15px);
+  background: rgba(10, 26, 15, 0.95) !important;
+  border-bottom: 1px solid rgba(34, 197, 94, 0.3);
+  transition: all 0.3s ease;
+  box-shadow: none; /* Removed box shadow */
+}
+
+.header.scrolled {
+  background: rgba(10, 26, 15, 0.98) !important;
+  box-shadow: 0 4px 30px rgba(34, 197, 94, 0.2);
+}
+
+/* Top Bar Enhancements with Green Theme */
+.topbar {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(16, 185, 129, 0.15) 100%);
+  border-bottom: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.contact-info a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  font-weight: 500;
+}
+
+.contact-info a:hover {
+  color: #22c55e;
+  text-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  transform: translateY(-1px);
+}
+
+.contact-info a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: linear-gradient(90deg, #22c55e, #10b981);
+  transition: width 0.3s ease;
+}
+
+.contact-info a:hover::after {
+  width: 100%;
+}
+
+/* Logo Enhancements with Green Theme */
+.logo {
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.sitename {
+  background: linear-gradient(135deg, #ffffff 0%, #22c55e 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.3s ease;
+  font-weight: 700;
+}
+
+.logo:hover .sitename {
+  background: linear-gradient(135deg, #22c55e 0%, #10b981 50%, #22c55e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Navigation Menu Enhancements with Green Theme - Aligned Right */
+.navmenu ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  justify-content: flex-end; /* Aligned nav items to the right */
+  width: 100%;
+}
+
+.navmenu ul li a {
+  position: relative;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 12px 18px;
+  border-radius: 10px;
+  overflow: hidden;
+  font-weight: 500;
+  margin: 0 2px;
+}
+
+.navmenu ul li a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.navmenu ul li a:hover::before {
+  left: 100%;
+}
+
+.navmenu ul li a:hover {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+}
+
+.navmenu ul li a.active {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.2);
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+}
+
+/* Dropdown Enhancements with Green Theme */
+.navmenu ul li.dropdown > a::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #ffffff;
+  transition: transform 0.3s ease;
+}
+
+.navmenu ul li.dropdown:hover > a::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.navmenu ul li ul {
+  background: rgba(10, 26, 15, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  padding: 15px 0;
+  margin-top: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-15px);
+  transition: all 0.3s ease;
+}
+
+.navmenu ul li:hover ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.navmenu ul li ul li a {
+  padding: 10px 25px;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 3px 15px;
+  font-weight: 400;
+}
+
+.navmenu ul li ul li a:hover {
+  background: rgba(34, 197, 94, 0.25);
+  color: #22c55e;
+  transform: translateX(8px);
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.2);
+}
+
+/* Megamenu Enhancements with Green Theme */
+.megamenu-2 .desktop-megamenu {
+  background: rgba(10, 26, 15, 0.98);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  margin-top: 15px;
+}
+
+.megamenu-2 .tab-navigation .nav-link {
+  color: #ffffff;
+  border: none;
+  background: transparent;
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  padding: 15px 20px;
+  font-weight: 500;
+}
+
+.megamenu-2 .tab-navigation .nav-link:hover {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  transform: translateX(8px);
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.2);
+}
+
+.megamenu-2 .tab-navigation .nav-link.active {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(16, 185, 129, 0.25));
+  color: #22c55e;
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+}
+
+.megamenu-2 .product-link {
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.megamenu-2 .product-link:hover {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  transform: translateX(8px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.2);
+}
+
+.megamenu-2 .product-link i {
+  font-size: 1.3rem;
+  margin-right: 15px;
+  color: #22c55e;
+}
+
+/* Social Links Enhancements with Green Theme */
+.social-links a {
+  color: #ffffff;
+  transition: all 0.3s ease;
+  padding: 10px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 5px;
+}
+
+.social-links a:hover {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.25);
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+
+/* Language Toggle Enhancement with Green Theme */
+.language-toggle .btn {
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #ffffff;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.language-toggle .btn:hover {
+  background: rgba(34, 197, 94, 0.25);
+  border-color: #22c55e;
+  color: #22c55e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+}
+
+/* Mobile Menu Enhancements with Green Theme */
+.mobile-nav-toggle {
+  color: #ffffff;
+  font-size: 1.6rem;
+  transition: all 0.3s ease;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.mobile-nav-toggle:hover {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.15);
+  transform: scale(1.1);
+}
+
+/* Smooth Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading Animation for Page Transitions with Green Theme */
+.page-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a1a0f, #1a2f1a);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s ease;
+}
+
+.page-transition.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.page-transition .loader {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(34, 197, 94, 0.3);
+  border-top: 4px solid #22c55e;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Button Styles with Green Theme */
+.btn-primary {
+  background: linear-gradient(135deg, #22c55e, #10b981);
+  border: none;
+  color: #ffffff;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #10b981, #059669);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(34, 197, 94, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #22c55e;
+  color: #22c55e;
+  padding: 10px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #22c55e;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+}
+
+/* Card Enhancements with Green Theme */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+/* Section Enhancements */
+.section {
+  position: relative;
+  padding: 80px 0;
+}
+
+.section-title h2 {
+  background: linear-gradient(135deg, #ffffff, #22c55e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+  .navmenu ul li a {
+    padding: 10px 15px;
+  }
+  
+  .megamenu-2 .desktop-megamenu {
+    padding: 25px;
+  }
+  
+  .brand-accent {
+    font-size: 0.7em;
+  }
+  
+  .social-links a {
+    width: 35px;
+    height: 35px;
+    margin: 0 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navmenu ul li a {
+    padding: 8px 12px;
+  }
+  
+  .brand-accent {
+    font-size: 0.6em;
+  }
+  
+  .social-links a {
+    width: 32px;
+    height: 32px;
+    margin: 0 2px;
+  }
+}
+
+/* Accessibility Enhancements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .navmenu ul li a {
+    color: #ffffff;
+    border: 1px solid #ffffff;
+  }
+  
+  .navmenu ul li a:hover {
+    background: #000000;
+    color: #ffffff;
+  }
+  
+  .brand-accent {
+    color: #ffffff;
+  }
+}
